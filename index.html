@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>ARBAB CV MAKER PRO</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#0b0b0b;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:15px;
+}
+
+.container{max-width:1050px;margin:auto}
+
+header{text-align:center;padding:25px 0}
+
+.logo{
+ font-size:34px;
+ color:#ff3030;
+ font-weight:bold;
+ text-shadow:0 0 15px red;
+}
+
+header p{color:#aaa;margin-top:8px}
+
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ align-items:start;
+}
+
+.card{
+ background:#181818;
+ padding:20px;
+ border:1px solid #383838;
+ border-radius:12px;
+ margin-bottom:16px;
+}
+
+h2{
+ color:#ff4545;
+ font-size:19px;
+ margin-bottom:16px;
+}
+
+h3{margin:15px 0 8px;color:#ff7777}
+
+label{
+ display:block;
+ margin:12px 0 6px;
+ color:#ddd;
+ font-size:14px;
+}
+
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #444;
+ background:#090909;
+ color:white;
+ border-radius:7px;
+ outline:none;
+ font-size:14px;
+}
+
+textarea{min-height:75px;resize:vertical}
+
+button{
+ border:none;
+ padding:12px;
+ border-radius:7px;
+ background:#e52222;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:10px;
+ width:100%;
+}
+
+button:hover{background:#ff4444}
+
+.secondary{background:#333}
+.green{background:#128c45}
+.blue{background:#245c9d}
+
+.preview{
+ background:white;
+ color:#222;
+ min-height:700px;
+ border-radius:5px;
+ overflow:hidden;
+}
+
+.cv-header{
+ background:#202b3c;
+ color:white;
+ padding:28px 20px;
+ display:flex;
+ align-items:center;
+ gap:16px;
+}
+
+.cv-header h1{font-size:25px;overflow-wrap:anywhere}
+.cv-header p{color:#ddd;margin-top:7px;font-size:13px}
+
+.photo{
+ width:85px;height:85px;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid white;
+ background:#ddd;
+ display:none;
+}
+
+.cv-body{padding:22px}
+
+.cv-section{margin-bottom:20px}
+.cv-section h3{
+ color:#202b3c;
+ font-size:15px;
+ text-transform:uppercase;
+ border-bottom:2px solid #202b3c;
+ padding-bottom:6px;
+ margin:0 0 10px;
+}
+
+.cv-section p{
+ font-size:13px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+.cv-item{margin-bottom:10px}
+.cv-item strong{font-size:14px}
+.cv-item small{color:#666;display:block;margin:4px 0}
+.cv-empty{color:#888;font-style:italic}
+
+.whatsapp{
+ display:block;
+ text-align:center;
+ padding:15px;
+ margin:20px 0;
+ background:#128c45;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ border-radius:8px;
+}
+
+footer{text-align:center;color:#777;font-size:12px;padding:15px}
+
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .preview{min-height:500px}
+}
+
+@media print{
+ @page{size:A4;margin:0}
+ body{background:white;padding:0}
+ header,.form-area,.whatsapp,footer,.no-print{display:none!important}
+ .container{max-width:none}
+ .layout{display:block}
+ .preview{
+  width:210mm;
+  min-height:297mm;
+  border-radius:0;
+  box-shadow:none;
+ }
+ .cv-body{padding:20mm}
+ .cv-header{padding:15mm 12mm}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">🔥 ARBAB 🔥</div>
+ <h2 style="color:white;margin-top:8px">CV MAKER PRO</h2>
+ <p>Create Your Professional Resume Free</p>
+</header>
+
+<div class="layout">
+
+<!-- FORM -->
+<div class="form-area">
+
+<div class="card">
+<h2>👤 Personal Information</h2>
+
+<label>Full Name</label>
+<input id="name" placeholder="Your Full Name">
+
+<label>Job Title</label>
+<input id="job" placeholder="e.g. Web Developer">
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="your@email.com">
+
+<label>Phone Number</label>
+<input id="phone" type="tel" placeholder="+92 300 1234567">
+
+<label>City / Country</label>
+<input id="address" placeholder="Faisalabad, Pakistan">
+
+<label>Profile Summary</label>
+<textarea id="summary" placeholder="Write a short professional introduction..."></textarea>
+
+<label>Profile Photo (Optional)</label>
+<input type="file" id="photoInput" accept="image/*">
+
+</div>
+
+<div class="card">
+<h2>🎓 Education</h2>
+
+<label>Degree / Qualification</label>
+<input id="degree" placeholder="e.g. Intermediate">
+
+<label>School / College / University</label>
+<input id="school" placeholder="Institute Name">
+
+<label>Education Year</label>
+<input id="eduYear" placeholder="e.g. 2022 - 2024">
+
+<label>Additional Education Details</label>
+<textarea id="eduDetails" placeholder="Marks, grade or other details"></textarea>
+</div>
+
+<div class="card">
+<h2>💼 Work Experience</h2>
+
+<label>Job Position</label>
+<input id="position" placeholder="e.g. Sales Assistant">
+
+<label>Company Name</label>
+<input id="company" placeholder="Company Name">
+
+<label>Work Duration</label>
+<input id="duration" placeholder="e.g. 2023 - 2025">
+
+<label>Job Description</label>
+<textarea id="workDetails" placeholder="Describe your responsibilities..."></textarea>
+
+<button type="button" class="secondary" onclick="addExperience()">
++ ADD ANOTHER EXPERIENCE
+</button>
+<div id="extraExperience"></div>
+</div>
+
+<div class="card">
+<h2>⚡ Skills & Languages</h2>
+
+<label>Your Skills</label>
+<textarea id="skills" placeholder="MS Office, Communication, HTML, CSS"></textarea>
+
+<label>Languages</label>
+<input id="languages" placeholder="English, Urdu, Punjabi">
+
+<label>Certificates / Achievements</label>
+<textarea id="certificates" placeholder="Your certificates and achievements"></textarea>
+
+<label>Hobbies (Optional)</label>
+<input id="hobbies" placeholder="Reading, Sports, Learning">
+</div>
+
+<div class="card">
+<h2>🎨 CV Design</h2>
+
+<label>Select Template Color</label>
+<select id="theme">
+<option value="#202b3c">Professional Navy</option>
+<option value="#111111">Classic Black</option>
+<option value="#155e46">Elegant Green</option>
+<option value="#713b79">Royal Purple</option>
+<option value="#a04425">Modern Brown</option>
+</select>
+
+<button type="button" onclick="updateCV()">UPDATE CV PREVIEW</button>
+<button type="button" class="green" onclick="saveCV()">💾 SAVE MY CV</button>
+<button type="button" class="secondary" onclick="loadCV()">📂 LOAD SAVED CV</button>
+<button type="button" class="blue" onclick="window.print()">📄 DOWNLOAD / SAVE AS PDF</button>
+<button type="button" class="secondary" onclick="clearCV()">RESET FORM</button>
+</div>
+
+</div>
+
+<!-- CV PREVIEW -->
+<div>
+<div class="card no-print">
+<h2>👁️ Live CV Preview</h2>
+<p style="color:#aaa;font-size:13px">
+Your resume preview appears below. Update the form to refresh it.
+</p>
+</div>
+
+<div class="preview" id="cvPreview">
+
+<div class="cv-header" id="cvHeader">
+<img id="cvPhoto" class="photo" alt="Profile Photo">
+<div>
+<h1 id="outName">Your Name</h1>
+<p id="outJob">Professional Job Title</p>
+<p id="outContact">Email | Phone | Address</p>
+</div>
+</div>
+
+<div class="cv-body">
+
+<div class="cv-section">
+<h3>Profile Summary</h3>
+<p id="outSummary" class="cv-empty">Your professional summary will appear here.</p>
+</div>
+
+<div class="cv-section">
+<h3>Education</h3>
+<div id="outEducation" class="cv-empty">Your education will appear here.</div>
+</div>
+
+<div class="cv-section">
+<h3>Work Experience</h3>
+<div id="outExperience" class="cv-empty">Your work experience will appear here.</div>
+</div>
+
+<div class="cv-section">
+<h3>Skills</h3>
+<p id="outSkills" class="cv-empty">Your skills will appear here.</p>
+</div>
+
+<div class="cv-section">
+<h3>Languages</h3>
+<p id="outLanguages" class="cv-empty">Your languages will appear here.</p>
+</div>
+
+<div class="cv-section">
+<h3>Certificates & Achievements</h3>
+<p id="outCertificates" class="cv-empty">Your achievements will appear here.</p>
+</div>
+
+<div class="cv-section">
+<h3>Hobbies</h3>
+<p id="outHobbies" class="cv-empty">Your hobbies will appear here.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<a class="whatsapp"
+href="https://whatsapp.com/channel/0029Vb8VroCEKyZPV343Hp2f"
+target="_blank" rel="noopener noreferrer">
+💚 JOIN ARBAB WHATSAPP CHANNEL
+</a>
+
+<footer>
+Made with ❤️ by ARBAB
+<br>ARBAB CV MAKER PRO
+<br>© 2026 ARBAB Tools
+</footer>
+
+</div>
+
+<script>
+const ids=[
+"name","job","email","phone","address","summary",
+"degree","school","eduYear","eduDetails",
+"position","company","duration","workDetails",
+"skills","languages","certificates","hobbies","theme"
+];
+
+let photoData="";
+let extraJobs=[];
+
+function value(id){
+ return document.getElementById(id).value.trim();
+}
+
+function setText(id,text){
+ document.getElementById(id).textContent=text;
+}
+
+function makeItem(title,sub,details){
+ const div=document.createElement("div");
+ div.className="cv-item";
+
+ if(title){
+  const strong=document.createElement("strong");
+  strong.textContent=title;
+  div.appendChild(strong);
+ }
+
+ if(sub){
+  const small=document.createElement("small");
+  small.textContent=sub;
+  div.appendChild(small);
+ }
+
+ if(details){
+  const p=document.createElement("p");
+  p.textContent=details;
+  div.appendChild(p);
+ }
+
+ return div;
+}
+
+function updateCV(){
+
+ const name=value("name")||"Your Name";
+ const job=value("job")||"Professional Job Title";
+ const contact=[
+  value("email"),value("phone"),value("address")
+ ].filter(Boolean).join(" | ")||"Email | Phone | Address";
+
+ setText("outName",name);
+ setText("outJob",job);
+ setText("outContact",contact);
+
+ setText("outSummary",value("summary")||"Your professional summary will appear here.");
+ setText("outSkills",value("skills")||"Your skills will appear here.");
+ setText("outLanguages",value("languages")||"Your languages will appear here.");
+ setText("outCertificates",value("certificates")||"Your achievements will appear here.");
+ setText("outHobbies",value("hobbies")||"Your hobbies will appear here.");
+
+ const education=document.getElementById("outEducation");
+ education.replaceChildren();
+
+ if(value("degree")||value("school")){
+  education.appendChild(makeItem(
+   value("degree"),value("school")+" "+value("eduYear"),
+   value("eduDetails")
+  ));
+ }else{
+  education.textContent="Your education will appear here.";
+  education.className="cv-empty";
+ }
+
+ const experience=document.getElementById("outExperience");
+ experience.replaceChildren();
+
+ const main={
+  position:value("position"),
+  company:value("company"),
+  duration:value("duration"),
+  details:value("workDetails")
+ };
+
+ const jobs=[main,...extraJobs].filter(j=>
+  j.position||j.company||j.details
+ );
+
+ if(jobs.length){
+  experience.className="";
+  jobs.forEach(j=>{
+   experience.appendChild(makeItem(
+    j.position,j.company+" "+j.duration,j.details
+   ));
+  });
+ }else{
+  experience.textContent="Your work experience will appear here.";
+  experience.className="cv-empty";
+ }
+
+ const color=value("theme");
+ document.getElementById("cvHeader").style.background=color;
+
+ const img=document.getElementById("cvPhoto");
+ if(photoData){
+  img.src=photoData;
+  img.style.display="block";
+ }else{
+  img.removeAttribute("src");
+  img.style.display="none";
+ }
+}
+
+function addExperience(){
+ const index=extraJobs.length+1;
+
+ const job={
+  position:prompt("Enter job position:")||"",
+  company:prompt("Enter company name:")||"",
+  duration:prompt("Enter work duration:")||"",
+  details:prompt("Enter job description:")||""
+ };
+
+ if(!job.position&&!job.company&&!job.details)return;
+
+ extraJobs.push(job);
+ updateCV();
+
+ const box=document.getElementById("extraExperience");
+ box.textContent="Additional experience entries: "+extraJobs.length;
+}
+
+document.getElementById("photoInput")
+.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image file.");
+  this.value="";
+  return;
+ }
+
+ if(file.size>2*1024*1024){
+  alert("Please choose an image under 2 MB.");
+  this.value="";
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=function(e){
+  photoData=e.target.result;
+  updateCV();
+ };
+ reader.readAsDataURL(file);
+});
+
+function getData(){
+ const data={};
+
+ ids.forEach(id=>data[id]=value(id));
+
+ data.photo=photoData;
+ data.extraJobs=extraJobs;
+ return data;
+}
+
+function saveCV(){
+ try{
+  localStorage.setItem("arbabCV",JSON.stringify(getData()));
+  alert("Your CV has been saved successfully!");
+ }catch(e){
+  alert("Unable to save. Your photo may be too large.");
+ }
+}
+
+function loadCV(){
+ try{
+  const data=JSON.parse(localStorage.getItem("arbabCV")||"null");
+
+  if(!data){
+   alert("No saved CV found!");
+   return;
+  }
+
+  ids.forEach(id=>{
+   document.getElementById(id).value=data[id]||"";
+  });
+
+  photoData=data.photo||"";
+  extraJobs=Array.isArray(data.extraJobs)?data.extraJobs:[];
+  document.getElementById("extraExperience").textContent=
+   "Additional experience entries: "+extraJobs.length;
+
+  updateCV();
+  alert("Saved CV loaded successfully!");
+ }catch(e){
+  alert("Unable to load saved CV.");
+ }
+}
+
+function clearCV(){
+ if(!confirm("Clear all CV information?"))return;
+
+ ids.forEach(id=>document.getElementById(id).value="");
+ document.getElementById("photoInput").value="";
+ photoData="";
+ extraJobs=[];
+ document.getElementById("extraExperience").textContent="";
+ updateCV();
+}
+
+ids.forEach(id=>{
+ document.getElementById(id).addEventListener("input",updateCV);
+});
+
+updateCV();
+</script>
+
+</body>
+  </html>
+  
